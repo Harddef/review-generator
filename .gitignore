@@ -48,3 +48,6 @@ Thumbs.db
 # API Keys (keep template, ignore actual keys)
 appsettings.json
 !appsettings.example.json
+
+# Tesseract data (large files)
+tessdata/*.traineddata

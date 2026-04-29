@@ -25,22 +25,37 @@
 
 1. Скачайте последнюю версию со страницы [Releases](../../releases)
 2. Распакуйте архив
-3. Настройте `appsettings.json` с вашими настройками API
+3. **Настройте API ключ (ОБЯЗАТЕЛЬНО):**
+   - Скопируйте `appsettings.example.json` в `appsettings.json`
+   - Откройте `appsettings.json` и добавьте ваш API ключ
+   - **ВАЖНО:** Никогда не коммитьте `appsettings.json` в git!
 4. Запустите `ReviewGenerator.exe`
 
 ## Конфигурация
 
-Отредактируйте `appsettings.json` для настройки API:
+**Перед первым использованием ОБЯЗАТЕЛЬНО настройте API:**
 
-```json
-{
-  "ApiSettings": {
-    "ApiKey": "ваш-api-ключ",
-    "ApiEndpoint": "http://localhost:20128/v1",
-    "Model": "kr/claude-sonnet-4.5"
-  }
-}
-```
+1. **Скопируйте файл-пример:**
+   ```bash
+   copy appsettings.example.json appsettings.json
+   ```
+
+2. **Отредактируйте `appsettings.json` и добавьте ваши API данные:**
+   ```json
+   {
+     "ApiSettings": {
+       "ApiKey": "ваш-api-ключ",
+       "ApiEndpoint": "http://localhost:20128/v1",
+       "Model": "kr/claude-sonnet-4.5"
+     }
+   }
+   ```
+
+3. **Примечания по безопасности:** 
+   - `appsettings.json` находится в `.gitignore` и НЕ будет закоммичен в git
+   - Никогда не делитесь вашим API ключом публично
+   - Держите файл `appsettings.json` в секрете
+   - Файл-пример `appsettings.example.json` безопасен для коммита (без реальных ключей)
 
 ## Сборка из исходников
 

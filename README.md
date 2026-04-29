@@ -25,22 +25,37 @@ AI-powered review generation tool with OCR support for extracting text from imag
 
 1. Download the latest release from the [Releases](../../releases) page
 2. Extract the archive
-3. Configure `appsettings.json` with your API settings
+3. **Configure your API key (REQUIRED):**
+   - Copy `appsettings.example.json` to `appsettings.json`
+   - Open `appsettings.json` and add your API key
+   - **IMPORTANT:** Never commit `appsettings.json` to git!
 4. Run `ReviewGenerator.exe`
 
 ## Configuration
 
-Edit `appsettings.json` to configure API settings:
+**Before first use, you MUST configure your API settings:**
 
-```json
-{
-  "ApiSettings": {
-    "ApiKey": "your-api-key-here",
-    "ApiEndpoint": "http://localhost:20128/v1",
-    "Model": "kr/claude-sonnet-4.5"
-  }
-}
-```
+1. **Copy the example config file:**
+   ```bash
+   copy appsettings.example.json appsettings.json
+   ```
+
+2. **Edit `appsettings.json` and add your API credentials:**
+   ```json
+   {
+     "ApiSettings": {
+       "ApiKey": "your-api-key-here",
+       "ApiEndpoint": "http://localhost:20128/v1",
+       "Model": "kr/claude-sonnet-4.5"
+     }
+   }
+   ```
+
+3. **Security Notes:** 
+   - `appsettings.json` is in `.gitignore` and will NOT be committed to git
+   - Never share your API key publicly
+   - Keep your `appsettings.json` file private
+   - The example file `appsettings.example.json` is safe to commit (no real keys)
 
 ## Building from Source
 
